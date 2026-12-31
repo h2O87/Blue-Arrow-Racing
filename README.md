@@ -33,6 +33,8 @@ Edit the files in GitHub's website (open the file, click the pencil, commit) or 
 - `results_link` and `schedule_link` are the links shown beside standings and schedule. Clear one to hide it.
 - `season_opens` is the month the calendar shows until races are posted.
 - `example-schedule.csv` and `example-standings.csv` show filled-in files to copy the format from. The site does not read them.
+- The countdown uses the first race in `schedule.csv` that has a `start_time`. It skips meetings and tentative or cancelled races, and moves to the next race once one starts.
+- `season.ics` and the `race-DATE.ics` files are for Apple Calendar. If you change a race in `schedule.csv`, the site builds that calendar entry itself. That can be less reliable on iPhones, so ask for new files after a big schedule change.
 - Photos: use JPG, ideally under 1 MB each. File names must match exactly, including capitals.
 
 To preview on your computer, run `python3 -m http.server` in this folder and open http://localhost:8000. Double-clicking index.html will not load the data.

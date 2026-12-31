@@ -2,26 +2,27 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Blue Arrow racing</title>
 <link rel="icon" href="logo-s2-79.png">
-<meta name="claude:search" content="Website for Blue Arrow, an S2 7.9 sailboat racing team. The home screen shows the next race beside the class line drawing and a photo of the boat racing upwind, followed by a month calendar with the full 2027 race schedule, directions to the home marina, a photo gallery and past series results. Works on phones and laptops.">
+<meta name="claude:search" content="Website for Blue Arrow, an S2 7.9 sailboat racing team. A running countdown to the first race sits in the top right corner. The home screen shows the next race beside the class line drawing and a photo of the boat racing upwind, followed by a month calendar with the full 2027 race schedule, directions to the home marina, a photo gallery and past series results. Works on phones and laptops.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&family=Saira+Semi+Condensed:wght@600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1730);--ink:light-dark(#10203f,#f1f3fb);--soft:light-dark(#4c5a78,#a9b5d3);--line:light-dark(#d6dcea,#2b3a60);--panel:light-dark(#fff,#14234a);--sea:#1b478c;--sand:light-dark(#e8e3fa,#211b45);--red:light-dark(#5a35c8,#bba6ff)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1730);--ink:light-dark(#10203f,#f1f3fb);--soft:light-dark(#4c5a78,#a9b5d3);--line:light-dark(#d6dcea,#2b3a60);--panel:light-dark(#fff,#14234a);--sea:#1b478c;--sand:light-dark(#dceefc,#12305c);--accent:light-dark(#1763ad,#8cc8f7);--sky:#8cc8f7}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:68px}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Saira Semi Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
 h1{font-size:clamp(36px,6vw,52px)}h2{font-size:clamp(32px,4.5vw,42px)}p{margin:0}
 .band{padding:clamp(36px,5vw,68px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
 a{color:inherit}button,.btn{font:600 16px "Public Sans",system-ui,sans-serif;min-height:44px;padding:9px 16px;border-radius:6px;border:1.5px solid currentColor;background:none;color:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
-.btn.go{background:#5a35c8;border-color:#5a35c8;color:#fff}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn.go{background:var(--sky);border-color:var(--sky);color:#10203f}.btn.go:hover{background:#b3dbfa}header,#home,#past,#standings,footer{--accent:#8cc8f7}#next{--accent:light-dark(#1763ad,#8cc8f7)}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .soft{color:var(--soft)}.scroll{overflow-x:auto}[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style></head><body>
 <style>
 header{position:sticky;top:0;z-index:5;background:var(--sea);color:#fff;padding:0 max(5vw,16px)}
-header .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}
+header .in{display:flex;flex-wrap:wrap;align-items:center;gap:0 28px}header nav{margin-left:auto}
+#clock{padding:8px 0 8px 28px;border-left:1px solid #ffffff40;line-height:1.15;white-space:nowrap}#clock p{font-size:14px}#clock div{font:700 26px/1.1 "Saira Semi Condensed","Arial Narrow",sans-serif;font-variant-numeric:tabular-nums;color:var(--sky)}#clock small{font:600 15px "Public Sans",sans-serif;color:#fff;margin:0 8px 0 4px}
 header a{text-decoration:none;padding:12px 0;font-weight:600}header nav{display:flex;gap:22px}
-@media(max-width:560px){header .in>a{display:none}header nav{width:100%;flex-wrap:wrap;justify-content:space-between;gap:0 10px}header nav a{font-size:15px}}
+@media(max-width:820px){header .in{justify-content:space-between}#clock{border:0;padding:7px 0 3px;text-align:right}header nav{order:3;width:100%;margin:0;flex-wrap:wrap;gap:0 22px}header nav a{padding:7px 0 10px;font-size:15px}html{scroll-padding-top:112px}}@media(max-width:560px){header .in{column-gap:10px}header nav{justify-content:space-between;gap:0 10px}}@media(max-width:360px){#clock div{font-size:23px}#clock p{font-size:13px}}@media(max-height:480px){header{position:static}html{scroll-padding-top:12px}}
 #home{background:var(--sea);color:#fff;padding-block:0}
 #home .in{display:grid;grid-template-columns:minmax(0,1fr) min(42%,520px);gap:clamp(28px,5vw,80px)}
 #intro{align-self:center;padding-block:clamp(28px,4vw,56px)}
@@ -29,12 +30,12 @@ header a{text-decoration:none;padding:12px 0;font-weight:600}header nav{display:
 #hero{height:100%;min-height:600px;max-height:720px;object-fit:cover;object-position:50% 60%}
 #next{background:var(--panel);color:var(--ink);width:min(460px,100%);margin-top:28px;padding:22px;border-radius:8px}
 #next h2{font-size:32px;margin:4px 0 8px}#next dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:14px 0 18px}#next dt{color:var(--soft)}#next dd{margin:0;font-weight:600}
-#next .when{font-weight:700;color:var(--red)}
+.add{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}.add span{flex-basis:100%;color:var(--soft)}#next .when{font-weight:700;color:var(--accent)}
 #notice{background:#cf3018;color:#fff;font-weight:600;padding:12px max(5vw,16px)}
 #sample{background:var(--sand);padding:10px max(5vw,16px);font-size:15px}
-@media(max-width:1000px){#logo{width:100px}#brand{gap:16px}}@media(max-width:700px){#home .in{grid-template-columns:minmax(0,1fr);gap:0}#intro{padding-block:24px}#logo{width:92px}#next{width:100%;margin-top:22px}#hero{width:calc(100% + 2*max(5vw,16px));max-width:none;margin-inline:calc(-1*max(5vw,16px));height:auto;min-height:0;max-height:none}}
+@media(max-width:1000px){#home .in{grid-template-columns:minmax(0,1fr) 38%;gap:28px}#logo{width:100px}#brand{gap:16px}}@media(max-width:700px){#home .in{grid-template-columns:minmax(0,1fr);gap:0}#intro{padding-block:24px}#logo{width:92px}#next{width:100%;margin-top:22px}#hero{width:calc(100% + 2*max(5vw,16px));max-width:none;margin-inline:calc(-1*max(5vw,16px));height:auto;min-height:0;max-height:none}}
 </style>
-<header><div class="in"><a href="#home" data-team>Blue Arrow</a><nav aria-label="Main"><a href="#home">Home</a><a href="#standings" id="snav" hidden>Standings</a><a href="#schedule">Schedule</a><a href="#photos">Photos</a><a href="#past" id="pnav" hidden>Past results</a></nav></div></header>
+<header><div class="in"><a href="#home" data-team>Blue Arrow</a><nav aria-label="Main"><a href="#home">Home</a><a href="#standings" id="snav" hidden>Standings</a><a href="#schedule">Schedule</a><a href="#photos">Photos</a><a href="#past" id="pnav" hidden>Past results</a></nav><div id="clock" role="timer" hidden><p id="cl1"></p><div><span id="cd"></span><small id="cdu">days</small><span id="ct"></span></div></div></div></header>
 <p id="notice" hidden></p>
 <section id="home" class="band">
 <div class="in"><div id="intro"><div id="brand"><div id="logo"><img src="logo-s2-79.png" alt="Line drawing of an S2 7.9 sailboat"></div><div><h1 data-team>Blue Arrow</h1><p id="tag" style="font-size:18px;font-weight:600;margin-top:8px">S2 7.9 racing team, sail 370</p><p id="port">Eldean Shipyard, Holland, Michigan</p></div></div>
@@ -46,30 +47,30 @@ header a{text-decoration:none;padding:12px 0;font-weight:600}header nav{display:
 #place{font:700 clamp(72px,11vw,128px)/1 "Saira Semi Condensed",sans-serif;margin-top:20px}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:12px 10px;text-align:center;border-bottom:1px solid #ffffff40;white-space:nowrap}
 th:nth-child(2),td:nth-child(2){text-align:left}thead th{font-size:14px}.us td{background:#fff;color:#10203f;font-weight:700}.tot{font-weight:700;font-size:18px}
-@media(max-width:760px){#standings .in{grid-template-columns:minmax(0,1fr)}th,td{padding:12px 8px}}td small{display:block;font-size:13px;line-height:1.1;opacity:.85}th:nth-child(n+4),td:nth-child(n+4){padding-inline:5px}.hint{display:none}@media(max-width:760px){.hint{display:block;font-size:14px;margin-bottom:6px}}
+@media(max-width:760px){#standings .in{grid-template-columns:minmax(0,1fr)}th,td{padding:12px 8px}}td small{display:block;font-size:13px;line-height:1.1;opacity:.85}th:nth-child(n+4),td:nth-child(n+4){padding-inline:5px}.hint{display:none}@media(max-width:640px){.hint{display:block;font-size:14px;margin-bottom:6px}}
 </style>
 <section id="standings" class="band" hidden><div class="in"><div><h2 id="sttl">Standings</h2><p id="snote"></p><p id="place"></p><p id="ptext"></p><a id="rlink" hidden target="_blank" rel="noopener" style="display:inline-block;padding:12px 0;font-weight:600">Official results on Yacht Scoring</a></div><div><p class="hint">Swipe the table to see every race.</p><div class="scroll" tabindex="0" aria-label="Standings table"><table id="tbl"></table></div><p id="rule" style="font-size:14px;margin-top:12px"></p></div></div></section>
 
 <style>
 #schedule .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,56px);margin-top:26px;align-items:start}
-#side{position:sticky;top:72px}#marina{border-top:1px solid var(--line);margin-top:22px;padding-top:18px}#marina h3{font-size:24px;margin-bottom:6px}#mname{font-weight:600}#marina a{display:inline-block;padding:9px 0;font-weight:600;color:var(--red)}.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.mh h3{font-size:24px}.mh button{width:44px;padding:0;font-size:20px}
+#side{position:sticky;top:88px}#marina{border-top:1px solid var(--line);margin-top:22px;padding-top:18px}#marina h3{font-size:24px;margin-bottom:6px}#mname{font-weight:600}#marina a{display:inline-block;padding:9px 0;font-weight:600;color:var(--accent)}.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.mh h3{font-size:24px}.mh button{width:44px;padding:0;font-size:20px}
 .g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.g>*{min-height:46px;display:grid;place-items:center;border-radius:6px;padding:0;font-weight:400}.g b{min-height:28px;font-size:14px;color:var(--soft)}
-.g button{background:#5a35c8;border:0;color:#fff;font-weight:700}.g .mb{background:none;color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}.g .today{box-shadow:inset 0 0 0 2px var(--ink)}
+.g button{background:var(--sky);border:0;color:#10203f;font-weight:700}.g .mb{background:none;color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}.g .today{box-shadow:inset 0 0 0 2px var(--ink)}
 .ev{display:grid;grid-template-columns:76px minmax(0,1fr);gap:4px 18px;padding:16px 8px;border-top:1px solid var(--line)}.ev.on{background:var(--sand)}.ev.past{opacity:.65}
-.d{font:700 21px/1.15 "Saira Semi Condensed",sans-serif}.d small{display:block;font:14px "Public Sans",sans-serif;color:var(--soft)}.ev h3{font-size:21px;margin-bottom:4px}.ev.x h3{text-decoration:line-through}.ev a{display:inline-block;padding:9px 0;font-weight:600;color:var(--red)}
+.d{font:700 21px/1.15 "Saira Semi Condensed",sans-serif}.d small{display:block;font:14px "Public Sans",sans-serif;color:var(--soft)}.ev h3{font-size:21px;margin-bottom:4px}.ev.x h3{text-decoration:line-through}.ev a{display:inline-block;padding:9px 0;margin-right:18px;font-weight:600;color:var(--accent)}
 #list>h3{font-size:24px;margin:26px 0 10px}#list>h3:first-child{margin-top:0}
 .top{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
-@media(max-width:760px){#schedule .cols{grid-template-columns:minmax(0,1fr)}#side{position:static}}
+@media(max-width:900px){#schedule .cols{grid-template-columns:minmax(0,1fr)}#side{position:static}}
 </style>
-<section id="schedule" class="band"><div class="in"><div class="top"><h2>Race schedule</h2><a id="slink" hidden target="_blank" rel="noopener" style="padding:10px 0;font-weight:600">Club calendar for changes</a><button id="ics" hidden>Download the season (.ics)</button></div>
+<section id="schedule" class="band"><div class="in"><div class="top"><h2>Race schedule</h2><a id="slink" hidden target="_blank" rel="noopener" style="padding:10px 0;font-weight:600">Club calendar for changes</a><a class="btn" id="ics" hidden>Add the season to Apple Calendar</a></div>
 <div class="cols"><div id="side"><div id="cal"></div><div id="marina" hidden><h3>Home marina</h3><p id="mname"></p><p id="maddr" class="soft"></p><a id="mlink" target="_blank" rel="noopener">Get directions</a></div></div><div id="list"></div></div></div></section>
 
 <style>
 #photos{background:var(--sand)}#gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px;margin-top:26px}
 #gal button{display:block;padding:0;border:0;border-radius:0;text-align:left}#gal img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 90%;border-radius:6px}#gal span{display:block;padding:9px 0;font-weight:600}
 dialog{border:0;padding:0;margin:auto;width:min(1100px,96vw);max-width:none;background:#0c1730;color:#fff}dialog::backdrop{background:#04161be8}dialog img{display:block;width:100%;max-height:78vh;object-fit:contain}
-.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px}.bar p{flex:1 1 180px}
-footer{border-top:1px solid #ffffff40;background:var(--sea);color:#fff;padding:28px max(5vw,16px)}footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px}.bar p{flex:1 1 180px}@media(max-width:560px){.bar p{flex-basis:100%}.bar button{flex:1}}@media(max-height:480px){dialog img{max-height:66vh}}
+footer{border-top:1px solid #ffffff40;background:var(--sea);color:#fff;padding:28px max(5vw,16px)}footer a{padding:10px 0;margin-block:-10px}footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 </style>
 <section id="photos" class="band"><div class="in"><h2>Season photos</h2><div id="gal"></div></div></section>
 <section id="past" class="band" hidden><div class="in"><h2>Past results</h2><div id="plist"></div></div></section>
@@ -89,21 +90,28 @@ const day=s=>{let m=/^(\d{4})-(\d+)-(\d+)/.exec(s);if(m)return new Date(+m[1],m[
 const mins=s=>{const m=/(\d+):(\d+)(?::\d+)?\s*([ap])?/i.exec(s||'');return m?(+m[1]%(m[3]?12:24)+(/p/i.test(m[3]||'')?12:0))*60+ +m[2]:null};
 const p2=n=>String(n).padStart(2,'0'),ymd=d=>`${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}`,plus=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const fmt=(d,o)=>d.toLocaleDateString('en-US',o),now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+// All times in the files are Holland, Michigan time, wherever the visitor is
+const TZ='America/Detroit',utc=(d,m)=>{const g=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),0,m),h=+new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour:'numeric',hourCycle:'h23'}).format(g);return g+(new Date(g).getUTCHours()-h+24)%24*36e5};
 // A one-day event starts at dock time and lasts to three hours after the first start
 const span=e=>{const a=mins(e.dock_time)??mins(e.start_time);if(e.end>e.on||a==null)return[ymd(e.on),ymd(plus(e.end,1))];
- const z=Math.min(1439,(mins(e.start_time)??a)+180),t=m=>`${ymd(e.on)}T${p2(m/60|0)}${p2(m%60)}00`;return[t(a),t(z)]};
+ return[a,Math.min(1439,(mins(e.start_time)??a)+180)].map(m=>new Date(utc(e.on,m)).toISOString().replace(/[-:]|\.\d+/g,''))};
 const note=e=>[e.dock_time&&'At the dock '+e.dock_time,e.leave_time&&'Leave '+e.leave_time,e.start_time&&'Start '+e.start_time,e.details].filter(Boolean).join('. ');
-const gcal=e=>'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:e.event,dates:span(e).join('/'),location:e.place,details:note(e)});
+const gcal=e=>'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:e.event,dates:span(e).join('/'),location:e.place,details:note(e),ctz:TZ});
 const off=e=>/cancel|postpone/i.test(e.status);
 const maybe=e=>/tentative|maybe/i.test(e.status);
+// Apple Calendar: each date has a ready-made .ics file, which iPhones open directly. If schedule.csv was edited since those files were made, the page builds the file itself.
+const icsText=s=>String(s||'').replace(/([\\;,])/g,'\\$1').replace(/\n/g,'\\n');
+const vevent=e=>{const[a,z]=span(e),v=a.length===8?';VALUE=DATE':'';return['BEGIN:VEVENT',`UID:${ymd(e.on)}-${e.event.replace(/\W/g,'')}@blue-arrow-racing`,'DTSTAMP:20261230T000000Z',`DTSTART${v}:${a}`,`DTEND${v}:${z}`,'SUMMARY:'+icsText(e.event),'LOCATION:'+icsText(e.place),'DESCRIPTION:'+icsText(note(e)),maybe(e)?'STATUS:TENTATIVE':'STATUS:CONFIRMED','END:VEVENT'].map(l=>l.replace(/(.{72})(?=.)/g,'$1\r\n ')).join('\r\n')};
+const calendar=L=>['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Blue Arrow Racing//Schedule//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH',...L.map(vevent),'END:VCALENDAR',''].join('\r\n');
+const icsName=e=>`race-${ymd(e.on)}.ics`,preview=!!window.claude||/claude/.test(location.hostname);
 const range=e=>e.end>e.on?`${fmt(e.on,{weekday:'short',month:'short',day:'numeric'})} to ${fmt(e.end,{weekday:'short',month:'short',day:'numeric'})}`:fmt(e.on,{weekday:'long',month:'long',day:'numeric'});
 
 const schedule=(rows,S)=>{
  const E=rows.map(e=>({...e,on:day(e.date)})).filter(e=>e.on).map(e=>({...e,end:day(e.end_date)||e.on})).sort((a,b)=>a.on-b.on);
  const n=E.find(e=>e.end>=today&&!off(e)),left=n&&Math.round((n.on-today)/864e5);
- $('next').innerHTML=n?`<p class="when">${left<=0?'Up next, today':left===1?'Up next, tomorrow':`Up next, in ${left} days`}</p><h2>${esc(n.event)}</h2>${n.status?`<p><b>${esc(n.status)}</b></p>`:''}<p>${esc(n.details)}</p><dl><dt>Date</dt><dd>${range(n)}</dd>${n.place?`<dt>Where</dt><dd>${esc(n.place)}</dd>`:''}${n.dock_time?`<dt>At the dock</dt><dd>${esc(n.dock_time)}</dd>`:''}${n.leave_time?`<dt>Leave dock</dt><dd>${esc(n.leave_time)}</dd>`:''}${n.start_time?`<dt>Start</dt><dd>${esc(n.start_time)}</dd>`:''}</dl><a class="btn go" href="${esc(gcal(n))}" target="_blank" rel="noopener">Add to Google Calendar</a>`:E.length?'<h2>Season complete</h2><p>The next schedule will be posted here.</p>':`<p class="when">${esc(S.season)} season</p><h2>Schedule coming soon</h2><p style="margin-bottom:18px">The first race will show here as soon as dates are set.</p><a class="btn go" href="#photos">See the photos</a>`;
+ $('next').innerHTML=n?`<p class="when">${left<=0?'Up next, today':left===1?'Up next, tomorrow':`Up next, in ${left} days`}</p><h2>${esc(n.event)}</h2>${n.status?`<p><b>${esc(n.status)}</b></p>`:''}<p>${esc(n.details)}</p><dl><dt>Date</dt><dd>${range(n)}</dd>${n.place?`<dt>Where</dt><dd>${esc(n.place)}</dd>`:''}${n.dock_time?`<dt>At the dock</dt><dd>${esc(n.dock_time)}</dd>`:''}${n.leave_time?`<dt>Leave dock</dt><dd>${esc(n.leave_time)}</dd>`:''}${n.start_time?`<dt>Start</dt><dd>${esc(n.start_time)}</dd>`:''}</dl><div class="add"><span>Add this date to</span><a class="btn go" data-ics="${E.indexOf(n)}" href="${icsName(n)}">Apple Calendar</a><a class="btn go" href="${esc(gcal(n))}" target="_blank" rel="noopener">Google Calendar</a></div>`:E.length?'<h2>Season complete</h2><p>The next schedule will be posted here.</p>':`<p class="when">${esc(S.season)} season</p><h2>Schedule coming soon</h2><p style="margin-bottom:18px">The first race will show here as soon as dates are set.</p><a class="btn go" href="#photos">See the photos</a>`;
  let last='';$('list').innerHTML=E.map((e,i)=>{const m=fmt(e.on,{month:'long',year:'numeric'}),h=m!==last?`<h3>${m}</h3>`:'';last=m;
-  return h+`<article class="ev ${e.end<today?'past':''} ${off(e)?'x':''}" id="ev${i}"><p class="d">${e.on.getDate()}${e.end>e.on?'–'+e.end.getDate():''}<small>${fmt(e.on,{weekday:'short'})}${e.end>e.on?'–'+fmt(e.end,{weekday:'short'}):''}</small></p><div><h3>${esc(e.event)}</h3>${e.status?`<p><b>${esc(e.status)}</b></p>`:''}<p>${[e.place,e.dock_time&&'At the dock '+e.dock_time,e.leave_time&&'Leave '+e.leave_time,e.start_time&&'Start '+e.start_time].filter(Boolean).map(esc).join(' · ')}</p>${e.details?`<p class="soft">${esc(e.details)}</p>`:''}${off(e)||e.end<today?'':`<a href="${esc(gcal(e))}" target="_blank" rel="noopener">Add to Google Calendar</a>`}</div></article>`}).join('')||`<h3>${esc(S.season)} dates are not out yet</h3><p>Every race will be listed here with its dock time, first start and location. Race days will be marked on the calendar.</p>`;
+  return h+`<article class="ev ${e.end<today?'past':''} ${off(e)?'x':''}" id="ev${i}"><p class="d">${e.on.getDate()}${e.end>e.on?'–'+e.end.getDate():''}<small>${fmt(e.on,{weekday:'short'})}${e.end>e.on?'–'+fmt(e.end,{weekday:'short'}):''}</small></p><div><h3>${esc(e.event)}</h3>${e.status?`<p><b>${esc(e.status)}</b></p>`:''}<p>${[e.place,e.dock_time&&'At the dock '+e.dock_time,e.leave_time&&'Leave '+e.leave_time,e.start_time&&'Start '+e.start_time].filter(Boolean).map(esc).join(' · ')}</p>${e.details?`<p class="soft">${esc(e.details)}</p>`:''}${off(e)||e.end<today?'':`<a data-ics="${i}" href="${icsName(e)}">Add to Apple Calendar</a><a href="${esc(gcal(e))}" target="_blank" rel="noopener">Add to Google Calendar</a>`}</div></article>`}).join('')||`<h3>${esc(S.season)} dates are not out yet</h3><p>Every race will be listed here with its dock time, first start and location. Race days will be marked on the calendar.</p>`;
  const b=(n||E[E.length-1]||{on:day(S.season_opens)||today}).on;let M=new Date(b.getFullYear(),b.getMonth(),1);
  const draw=()=>{const y=M.getFullYear(),m=M.getMonth(),N=new Date(y,m+1,0).getDate();let g='<b>S</b><b>M</b><b>T</b><b>W</b><b>T</b><b>F</b><b>S</b>'+'<span></span>'.repeat(M.getDay());
   for(let d=1;d<=N;d++){const D=new Date(y,m,d),i=E.findIndex(e=>D>=e.on&&D<=e.end),t=+D===+today?'today':'';g+=i<0?`<span class="${t}">${d}</span>`:`<button class="${t} ${maybe(E[i])?'mb':''}" data-i="${i}" aria-label="${fmt(D,{month:'long',day:'numeric'})}: ${esc(E[i].event)}">${d}</button>`}
@@ -111,11 +119,18 @@ const schedule=(rows,S)=>{
  draw();$('cal').onclick=v=>{const t=v.target.closest('button');if(!t)return;
   if(t.dataset.m){const k=t.dataset.m;M=new Date(M.getFullYear(),M.getMonth()+ +k,1);draw();$('cal').querySelector(`[data-m="${k}"]`).focus()}
   else{document.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));const x=$('ev'+t.dataset.i);x.classList.add('on');x.scrollIntoView({block:'center'})}};
- if(!window.claude&&!/claude/.test(location.hostname)&&E.length){const q=s=>String(s||'').replace(/([\\;,])/g,'\\$1').replace(/\n/g,'\\n');$('ics').hidden=false;$('ics').onclick=()=>{
-  const st=new Date().toISOString().replace(/[-:]|\.\d+/g,''),L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Race team//Schedule//EN'];
-  E.filter(e=>!off(e)).forEach(e=>{const[a,z]=span(e),v=a.length===8?';VALUE=DATE':'';L.push('BEGIN:VEVENT',`UID:${a}-${e.event.replace(/\W/g,'')}@race-team`,'DTSTAMP:'+st,`DTSTART${v}:${a}`,`DTEND${v}:${z}`,'SUMMARY:'+q(e.event),'LOCATION:'+q(e.place),'DESCRIPTION:'+q(note(e)),'END:VEVENT')});
-  L.push('END:VCALENDAR','');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.join('\r\n')],{type:'text/calendar'}));a.download='race-schedule.ics';a.click()}}
-};
+ const live=E.filter(e=>!off(e));$('ics').hidden=!live.length;$('ics').href='season.ics';$('ics').dataset.ics='all';
+ let ready='';if(!preview)fetch('season.ics',{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(x=>ready=x).catch(()=>{});
+ document.addEventListener('click',v=>{const a=v.target.closest('[data-ics]');if(!a)return;
+  if(preview){v.preventDefault();a.textContent='Works on your live site';return}
+  const all=a.dataset.ics==='all',L=all?live:[E[a.dataset.ics]];if(all?ready===calendar(L):ready.includes(vevent(L[0])))return;
+  v.preventDefault();const b=document.createElement('a');b.href=URL.createObjectURL(new Blob([calendar(L)],{type:'text/calendar'}));b.download=all?'season.ics':icsName(L[0]);b.click()});
+ window.calendarFiles=()=>Object.fromEntries([['season.ics',calendar(live)],...live.map(e=>[icsName(e),calendar([e])])]);
+ // Countdown to the first race with a start time; after that it moves on to the next one
+ const C=live.filter(e=>!maybe(e)&&!/meeting/i.test(e.event)&&mins(e.start_time)!=null).map(e=>({e,t:utc(e.on,mins(e.start_time))}));
+ const tick=()=>{const c=C.find(c=>c.t>Date.now());$('clock').hidden=!c;if(!c)return;const s=(c.t-Date.now())/1000|0,d=s/86400|0;
+  $('cl1').textContent=`${c===C[0]?'First':'Next'} race, ${fmt(c.e.on,{weekday:'short',month:'short',day:'numeric'})}`;$('cd').textContent=d;$('cdu').textContent=d===1?'day':'days';$('ct').textContent=[s/3600%24|0,s/60%60|0,s%60].map(p2).join(':')};
+ tick();setInterval(tick,1000)};
 
 // Low-point scoring: DNF, DNS etc. score boats + 1; worst races are discarded; ties go to the better finishes, then the last race
 const score=(rows,discards)=>{
