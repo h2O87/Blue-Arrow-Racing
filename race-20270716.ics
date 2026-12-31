@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Blue Arrow Racing//Schedule//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270716-ChicagoYachtClubRacetoMackinac@blue-arrow-racing
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20270716
+DTEND;VALUE=DATE:20270721
+SUMMARY:Chicago Yacht Club Race to Mackinac
+LOCATION:Chicago to Mackinac Island
+DESCRIPTION:Most of our crew is racing. Whitehawk Division starts July 1
+ 6\; Cup\, Trophy and Multihull divisions start July 17.
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
